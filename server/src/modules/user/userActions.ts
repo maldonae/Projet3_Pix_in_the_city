@@ -41,7 +41,7 @@ const browse: RequestHandler = async (_req, res, next) => {
 const read: RequestHandler = async (req, res, next) => {
   try {
     // Fetche un user particulier avec son id
-    const userId = Number.parseInt(req.params.id);
+    const userId = Number.parseInt(String(req.params.id), 10);
 
     // ✅ CORRECTION: Vérifier que l'ID est valide
     if (Number.isNaN(userId)) {
@@ -66,7 +66,7 @@ const read: RequestHandler = async (req, res, next) => {
 
 const edit: RequestHandler = async (req, res, next) => {
   try {
-    const userId = Number.parseInt(req.params.id);
+    const userId = Number.parseInt(String(req.params.id), 10);
 
     // Vérifie si l'ID est valide
     if (Number.isNaN(userId)) {
@@ -201,7 +201,7 @@ const destroy: RequestHandler = async (req, res, next) => {
 // ✅ NOUVELLE FONCTION: Mettre à jour le rôle (admin seulement)
 const updateRole: RequestHandler = async (req, res, next) => {
   try {
-    const userId = Number.parseInt(req.params.id);
+    const userId = Number.parseInt(String(req.params.id), 10);
     const { role } = req.body;
 
     if (Number.isNaN(userId)) {

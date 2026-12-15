@@ -13,7 +13,7 @@ const browse: RequestHandler = async (_req, res) => {
 };
 
 const getUserBadges: RequestHandler = async (req, res) => {
-  const userId = Number.parseInt(req.params.id);
+  const userId = Number.parseInt(String(req.params.id), 10);
   try {
     const userBadges = await badgeRepository.readUserBadges(userId);
     res.json(userBadges);
@@ -23,7 +23,7 @@ const getUserBadges: RequestHandler = async (req, res) => {
 };
 
 const getUserStats: RequestHandler = async (req, res) => {
-  const userId = Number.parseInt(req.params.id);
+  const userId = Number.parseInt(String(req.params.id), 10);
   try {
     const stats = await badgeRepository.readUserStats(userId);
     if (!stats) {
@@ -47,7 +47,7 @@ const getLeaderboard: RequestHandler = async (req, res) => {
 };
 
 const checkAndAwardBadges: RequestHandler = async (req, res) => {
-  const userId = Number.parseInt(req.params.id);
+  const userId = Number.parseInt(String(req.params.id), 10);
   try {
     const newBadges = await badgeService.checkAndAwardBadges(userId);
     res.json({
